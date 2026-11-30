@@ -9,6 +9,8 @@ import com.garyfimo.assistant.ble.LinkState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -78,6 +80,11 @@ class AssistantViewModel(app: Application) : AndroidViewModel(app) {
         }
         viewModelScope.launch { ble.error.collect { e -> _state.update { it.copy(error = e) } } }
         viewModelScope.launch { ble.lines.collect(::onLine) }
+        viewModelScope.launch {
+            _state.map { it.avatar }.distinctUntilChanged().collect { id ->
+                if (id != null) LauncherIcon.setAvatar(getApplication(), id)
+            }
+        }
     }
 
     private fun onLine(line: String) {

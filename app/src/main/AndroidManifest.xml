@@ -27,23 +27,48 @@
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@mipmap/ic_launcher_chicken"
         android:label="@string/app_name"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:roundIcon="@mipmap/ic_launcher_chicken_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Assistant">
         <activity
             android:name=".MainActivity"
-            android:exported="true"
+            android:exported="false"
             android:label="@string/app_name"
             android:theme="@style/Theme.Assistant"
-            android:windowSoftInputMode="adjustResize">
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- One launcher alias per avatar. LauncherIcon.setAvatar() enables
+             the matching one and disables the others so the home-screen icon
+             tracks the ESP32's current avatar. -->
+        <activity-alias
+            android:name="com.garyfimo.assistant.Launcher.chicken"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_chicken"
+            android:roundIcon="@mipmap/ic_launcher_chicken_round"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.garyfimo.assistant.Launcher.monkey"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_monkey"
+            android:roundIcon="@mipmap/ic_launcher_monkey_round"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
     </application>
 
 </manifest>
