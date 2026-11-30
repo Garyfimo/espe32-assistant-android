@@ -82,7 +82,7 @@ class AssistantViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch { ble.lines.collect(::onLine) }
         viewModelScope.launch {
             _state.map { it.avatar }.distinctUntilChanged().collect { id ->
-                if (id != null) LauncherIcon.setAvatar(getApplication(), id)
+                if (id != null) LauncherIcon.request(getApplication(), id)
             }
         }
     }
