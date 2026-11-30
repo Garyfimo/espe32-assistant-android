@@ -201,12 +201,9 @@ class AssistantViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch { ble.send("avatar=$id") }
     }
 
-    fun cluck() {
-        viewModelScope.launch { ble.send("cluck") }
-    }
-
-    fun sendLove() {
-        viewModelScope.launch { ble.send("love") }
+    /** Shows an expression on the device for a few seconds, with its sound: smile, cry, love, listen, speak. */
+    fun express(id: String) {
+        viewModelScope.launch { ble.send("expr=$id") }
     }
 
     fun forgetWifi() {

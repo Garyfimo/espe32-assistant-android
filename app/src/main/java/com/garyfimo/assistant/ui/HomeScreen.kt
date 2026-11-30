@@ -2,6 +2,8 @@ package com.garyfimo.assistant.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,7 +24,17 @@ import com.garyfimo.assistant.AssistantViewModel
 import com.garyfimo.assistant.UiState
 import com.garyfimo.assistant.WifiStatus
 
+/** Expressions the device can show, in button order: id sent to the device, label. */
+private val Expressions = listOf(
+    "smile" to "\uD83D\uDE0A Smile",
+    "cry" to "\uD83D\uDE22 Cry",
+    "love" to "\uD83D\uDE0D Love",
+    "listen" to "\uD83D\uDC42 Listen",
+    "speak" to "\uD83D\uDDE3\uFE0F Speak",
+)
+
 /** What you see every day: pick the avatar and play with it. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun HomeScreen(state: UiState, vm: AssistantViewModel) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
@@ -59,10 +71,14 @@ internal fun HomeScreen(state: UiState, vm: AssistantViewModel) {
         }
 
         Spacer(Modifier.height(24.dp))
-        Text("Say hi", style = MaterialTheme.typography.titleMedium)
-        Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = vm::cluck) { Text("Make a sound") }
-            Button(onClick = vm::sendLove) { Text("Send love ❤️") }
+        Text("Expressions", style = MaterialTheme.typography.titleMedium)
+        Text("Shown on the device for a few seconds, with a matching sound.", style = MaterialTheme.typography.bodySmall)
+        FlowRow(
+            Modifier.padding(top = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Expressions.forEach { (id, label) -> Button(onClick = { vm.express(id) }) { Text(label) } }
         }
 
         if (state.wifi == WifiStatus.Connected && state.keySet == true) {
